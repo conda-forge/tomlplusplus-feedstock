@@ -1,0 +1,11 @@
+--- a/tests/settings.hpp
++++ b/tests/settings.hpp
+@@ -34,6 +34,8 @@
+ // catch2 config
+ #define CATCH_CONFIG_CPP11_TO_STRING
+ #define CATCH_CONFIG_CPP17_OPTIONAL
++#ifndef CATCH_CONFIG_NO_CPP17_STRING_VIEW
+ #define CATCH_CONFIG_CPP17_STRING_VIEW
++#endif
+ #define CATCH_CONFIG_FAST_COMPILE
+ #define CATCH_CONFIG_CONSOLE_WIDTH 120

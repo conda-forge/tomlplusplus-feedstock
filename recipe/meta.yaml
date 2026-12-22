@@ -7,6 +7,9 @@ package:
 source:
   url: https://github.com/marzer/tomlplusplus/archive/refs/tags/v{{ version }}.tar.gz
   sha256: d1fda591467cdf06f61ccf977cafca726c23a383445cbf3c41c1ba2457d6af17
+  patches:
+    # Let the tests opt out of optional formatters missing from Windows Catch2.
+    - catch2-string-view.patch
 
 build:
   number: 0

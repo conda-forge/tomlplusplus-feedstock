@@ -1,10 +1,12 @@
 mkdir build
 cd build
 
+:: Match the string-view support in the Windows Catch2 package.
 cmake ^
     -G "Ninja" ^
     -DCMAKE_INSTALL_PREFIX=%LIBRARY_PREFIX% ^
     -DCMAKE_BUILD_TYPE=Release ^
+    -DCMAKE_CXX_FLAGS_INIT="/DCATCH_CONFIG_NO_CPP17_STRING_VIEW" ^
     -DCMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_SKIP=True ^
     -DBUILD_EXAMPLES:BOOL=ON ^
     -DCMAKE_PREFIX_PATH="%LIBRARY_PREFIX%" ^
