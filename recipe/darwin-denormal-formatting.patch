@@ -1,0 +1,28 @@
+--- a/include/toml++/impl/forward_declarations.hpp
++++ b/include/toml++/impl/forward_declarations.hpp
+@@ -1359,7 +1359,10 @@
+ 		default_fenv() noexcept
+ 		{
+ 			std::feholdexcept(&saved);
+-#ifdef FE_TONEAREST
++#if defined(__APPLE__) && defined(__x86_64__)
++			// feholdexcept leaves the caller's denormal handling enabled on Intel macOS.
++			std::fesetenv(FE_DFL_ENV);
++#elif defined(FE_TONEAREST)
+ 			std::fesetround(FE_TONEAREST);
+ #endif
+ 		}
+--- a/toml.hpp
++++ b/toml.hpp
+@@ -2771,7 +2771,10 @@
+ 		default_fenv() noexcept
+ 		{
+ 			std::feholdexcept(&saved);
+-#ifdef FE_TONEAREST
++#if defined(__APPLE__) && defined(__x86_64__)
++			// feholdexcept leaves the caller's denormal handling enabled on Intel macOS.
++			std::fesetenv(FE_DFL_ENV);
++#elif defined(FE_TONEAREST)
+ 			std::fesetround(FE_TONEAREST);
+ #endif
+ 		}

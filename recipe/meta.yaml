@@ -10,6 +10,8 @@ source:
   patches:
     # Let the tests opt out of optional formatters missing from Windows Catch2.
     - catch2-string-view.patch
+    # Reset denormal handling for the floating-point fallback on Intel macOS.
+    - darwin-denormal-formatting.patch
 
 build:
   number: 0
