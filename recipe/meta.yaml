@@ -1,4 +1,4 @@
-{% set version = "3.5.1" %}
+{% set version = "3.5.2" %}
 
 package:
   name: tomlplusplus
@@ -6,10 +6,18 @@ package:
 
 source:
   url: https://github.com/marzer/tomlplusplus/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b
+  sha256: d1fda591467cdf06f61ccf977cafca726c23a383445cbf3c41c1ba2457d6af17
+  patches:
+    # Let the tests opt out of optional formatters missing from Windows Catch2.
+    - catch2-string-view.patch
+    # Reset denormal handling for the floating-point fallback on Intel macOS.
+    - darwin-denormal-formatting.patch
 
 build:
   number: 0
+  # Catch2 is linked only into the build-time tests.
+  ignore_run_exports_from:
+    - catch2
 
 requirements:
   build:
@@ -17,7 +25,9 @@ requirements:
     - {{ compiler('c') }}
     - {{ compiler('cxx') }}
     - ninja
-    - cmake
+    - cmake >=3.17
+  host:
+    - catch2 >=3
 
 test:
   requires:
