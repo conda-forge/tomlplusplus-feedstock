@@ -10,6 +10,9 @@ source:
 
 build:
   number: 0
+  # Catch2 is linked only into the build-time tests.
+  ignore_run_exports_from:
+    - catch2
 
 requirements:
   build:
