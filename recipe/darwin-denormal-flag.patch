@@ -1,0 +1,56 @@
+diff --git a/include/toml++/impl/print_to_stream.inl b/include/toml++/impl/print_to_stream.inl
+index ae31e32..461cae4 100644
+--- a/include/toml++/impl/print_to_stream.inl
++++ b/include/toml++/impl/print_to_stream.inl
+@@ -367,11 +367,12 @@ TOML_ANON_NAMESPACE_START
+ 
+ 		// below 1e7 this grid has 15 digits, so only one text on it can read back as the value
+ 		static constexpr double min = 0.00390625; // 2^-8, so that shift is at most 60
+-		if (!(val >= min && val < 1e7))
++		// comparing a subnormal as a double raises the denormal exception flag on Intel macOS
++		const auto bits = float_bits(val);
++		if (!(bits >= float_bits(min) && bits < float_bits(1e7)))
+ 			return {};
+ 
+ 		// val is mantissa / 2^shift
+-		const auto bits		= float_bits(val);
+ 		const auto mantissa = (bits & (hidden_bit - 1u)) | hidden_bit;
+ 		const auto shift	= mantissa_bits + exponent_bias - static_cast<int>(bits >> mantissa_bits);
+ 
+@@ -540,7 +541,7 @@ TOML_ANON_NAMESPACE_START
+ 		}
+ #endif
+ 
+-		const bool zero = val < (std::numeric_limits<T>::min)() && !is_subnormal(val);
++		const bool zero = !float_bits(val);
+ 		if (zero)
+ 		{
+ 			*out++ = '0';
+diff --git a/toml.hpp b/toml.hpp
+index 21123b9..84a0038 100644
+--- a/toml.hpp
++++ b/toml.hpp
+@@ -11470,11 +11470,12 @@ TOML_ANON_NAMESPACE_START
+ 
+ 		// below 1e7 this grid has 15 digits, so only one text on it can read back as the value
+ 		static constexpr double min = 0.00390625; // 2^-8, so that shift is at most 60
+-		if (!(val >= min && val < 1e7))
++		// comparing a subnormal as a double raises the denormal exception flag on Intel macOS
++		const auto bits = float_bits(val);
++		if (!(bits >= float_bits(min) && bits < float_bits(1e7)))
+ 			return {};
+ 
+ 		// val is mantissa / 2^shift
+-		const auto bits		= float_bits(val);
+ 		const auto mantissa = (bits & (hidden_bit - 1u)) | hidden_bit;
+ 		const auto shift	= mantissa_bits + exponent_bias - static_cast<int>(bits >> mantissa_bits);
+ 
+@@ -11643,7 +11644,7 @@ TOML_ANON_NAMESPACE_START
+ 		}
+ #endif
+ 
+-		const bool zero = val < (std::numeric_limits<T>::min)() && !is_subnormal(val);
++		const bool zero = !float_bits(val);
+ 		if (zero)
+ 		{
+ 			*out++ = '0';
