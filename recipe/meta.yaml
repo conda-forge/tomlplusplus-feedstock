@@ -7,11 +7,6 @@ package:
 source:
   url: https://github.com/marzer/tomlplusplus/archive/refs/tags/v{{ version }}.tar.gz
   sha256: 0ba539d97d351fb66484f8331ba5225706d4ec7060dfa544738efa2846675919
-  patches:
-    # Let the tests opt out of optional formatters missing from Windows Catch2.
-    - catch2-string-view.patch
-    # Reset denormal handling for the floating-point fallback on Intel macOS.
-    - darwin-denormal-formatting.patch
 
 build:
   number: 0
